@@ -15,7 +15,7 @@ def create_rfm(df):
 
     rfm = df.groupby('CustomerID').agg({
         'InvoiceDate': lambda x: (snapshot_date - x.max()).days,
-        'InvoiceNo': 'count',
+        'InvoiceNo': 'nunique',
         'Quantity': 'sum'
     }).reset_index()
 

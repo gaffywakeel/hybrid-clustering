@@ -22,12 +22,13 @@ class Autoencoder(nn.Module):
         return self.decoder(z)
 
 def deep_cluster(X, k):
+    torch.manual_seed(42)
     X_t = torch.tensor(X, dtype=torch.float32)
     model = Autoencoder(X.shape[1])
     opt = torch.optim.Adam(model.parameters(), lr=0.001)
     loss_fn = nn.MSELoss()
 
-    for _ in range(30):
+    for _ in range(300):
         opt.zero_grad()
         loss = loss_fn(model(X_t), X_t)
         loss.backward()
